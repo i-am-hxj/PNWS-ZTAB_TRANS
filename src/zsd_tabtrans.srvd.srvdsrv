@@ -1,0 +1,4 @@
+@EndUserText.label: '自建表上传下载服务'
+define service zsd_tabtrans {
+  expose ZC_TABCONF as TabConf;
+}

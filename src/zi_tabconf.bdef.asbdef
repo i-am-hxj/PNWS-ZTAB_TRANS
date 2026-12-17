@@ -1,0 +1,31 @@
+managed implementation in class zbp_i_tabconf unique;
+strict ( 2 );
+define behavior for ZI_TABCONF alias TabConf
+persistent table ztab_trans_conf
+lock master
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly : update ) TabName;
+  field ( mandatory : create ) TabName;
+
+  validation val_tabname on save { create; update; }
+
+  // 方案 C：Excel 上传/下载以静态 action 暴露，参数/结果用抽象实体 ZAE_EXCEL_OPER，
+  // 写库/读库逻辑全部在 ZCL_TAB_TRANS_SRV，upload 以 iv_rap_mode 跳过显式事务。
+  static action UPLOAD_EXCEL parameter ZAE_EXCEL_OPER result [1] ZAE_EXCEL_OPER;
+  static action DOWNLOAD_EXCEL parameter ZAE_EXCEL_OPER result [1] ZAE_EXCEL_OPER;
+  static action PARSE_EXCEL parameter ZAE_EXCEL_OPER result [1] ZAE_EXCEL_OPER;
+
+  mapping for ztab_trans_conf
+    {
+      TabName  = tabname;
+      AllowUp  = allow_up;
+      AllowDl  = allow_dl;
+      AllowMod = allow_mod;
+      Descr    = descr;
+    }
+}

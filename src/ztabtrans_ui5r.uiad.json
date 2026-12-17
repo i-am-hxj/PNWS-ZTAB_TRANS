@@ -1,0 +1,34 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "自建表批处理平台",
+    "originalLanguage": "zh",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "自建表Excel上传下载"
+  },
+  "ui5AppDetails": {
+    "appId": "ztabtrans"
+  },
+  "navigation": {
+    "targetMappingId": "ZTABTRANS_UI5R_TM",
+    "semanticObject": "ztabtrans",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "ZTABTRANS_UI5R_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "自建表Excel上传下载"
+      }
+    }
+  ]
+}

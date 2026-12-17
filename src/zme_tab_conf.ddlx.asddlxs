@@ -1,0 +1,52 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: { typeName: '白名单', typeNamePlural: '白名单配置',
+                title: { type: #STANDARD, value: 'TabName' } },
+                presentationVariant: [{ sortOrder: [{ by: 'TabName', direction: #ASC }] }]
+}
+
+annotate entity ZC_TABCONF with
+{
+
+  @UI.facet: [
+    { id: 'Config',
+      type: #COLLECTION,
+      label: '白名单配置1',
+      position: 10 },
+
+    { id: 'General',
+      label: '基本信息',
+      type: #IDENTIFICATION_REFERENCE,
+      purpose: #STANDARD,
+      parentId: 'Config',
+      position: 10 }
+  ]
+
+  @UI: { lineItem: [ { position: 10, label: '表名' } ],
+         selectionField: [ { position: 10 } ],
+         identification: [ { position: 10, label: '表名' } ] }
+  @EndUserText.label: '表名'
+  TabName;
+
+  @UI: { lineItem: [ { position: 20, label: '业务描述' } ],
+         selectionField: [ { position: 20 } ],
+         identification: [ { position: 20, label: '业务描述' } ] }
+  @EndUserText.label: '业务描述'
+  Descr;
+  
+  @UI: { lineItem: [ { position: 30, label: '允许上传' } ],
+         identification: [ { position: 30, label: '允许上传' } ] }
+  @EndUserText.label: '允许上传'
+  AllowUp;
+
+  @UI: { lineItem: [ { position: 40, label: '允许下载' } ],
+         identification: [ { position: 40, label: '允许下载' } ] }
+  @EndUserText.label: '允许下载'
+  AllowDl;
+
+  @UI: { lineItem: [ { position: 50, label: '允许修改' } ],
+         identification: [ { position: 50, label: '允许修改' } ] }
+  @EndUserText.label: '允许修改'
+  AllowMod;
+
+}
